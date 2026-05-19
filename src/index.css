@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #0f5132;
+  --color-brand-light: #e7f0ec;
+  --color-brand-accent: #d4af37;
+  --color-brand-wa: #25d366;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Urbanist", sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  body {
+    @apply bg-[#fafbfa] text-slate-800 antialiased;
+  }
+}
+
+.entry-animation {
+  animation: entry-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes entry-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gold-accent {
+  @apply text-brand-accent;
+}
+
+.banner-decoration {
+  @apply relative overflow-hidden bg-brand-primary rounded-[40px] p-10 text-white shadow-2xl;
+}
+
+.banner-decoration::before {
+  content: "🛒";
+  @apply absolute -right-4 -bottom-4 text-[120px] opacity-10 rotate-12;
+}
+
+.banner-decoration::after {
+  content: "🌾";
+  @apply absolute -left-4 -top-4 text-[100px] opacity-10 -rotate-12;
+}
+
+.store-title {
+  @apply font-display font-black tracking-tighter;
+}
+
+.glass-bottom-bar {
+  @apply bg-white/80 backdrop-blur-xl border-t border-white/40;
+}
+
+.product-card {
+  @apply bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.03)] border border-slate-100/50 transition-all duration-300;
+}
+
+.search-input-container {
+  @apply relative max-w-xl mx-auto mb-10;
+}
+
+.search-input {
+  @apply w-full bg-white border border-slate-100 rounded-2xl py-4 pl-12 pr-6 text-sm shadow-md shadow-black/5 focus:outline-none focus:ring-4 focus:ring-brand-primary/10 transition-all placeholder:text-slate-400 font-medium;
+}
+
+.dashboard-card {
+  @apply bg-white p-7 rounded-[32px] border border-slate-100 shadow-sm flex flex-col gap-2 relative overflow-hidden;
+}
+
+.status-badge {
+  @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider;
+}
+
+.flash-glow {
+  animation: flash-glow 1.5s ease-out;
+}
+
+@keyframes flash-glow {
+  0% { background-color: rgba(255, 193, 7, 0.4); }
+  100% { background-color: transparent; }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-area, #print-area * {
+    visibility: visible !important;
+  }
+  #print-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    background: white;
+    padding: 0;
+    margin: 0;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10pt;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
+
+.control-capsule {
+  @apply flex items-center bg-brand-light/50 rounded-full p-1.5 border border-brand-primary/10;
+}
+
+.parent-friendly-btn {
+  @apply w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-primary shadow-sm hover:bg-brand-primary hover:text-white transition-all active:scale-90;
+}
+
+.chat-bubble-ai {
+  @apply bg-white border border-slate-100 text-slate-800 rounded-2xl rounded-tl-none shadow-sm p-4 text-sm leading-relaxed;
+}
+
+.chat-bubble-user {
+  @apply bg-brand-primary text-white rounded-2xl rounded-tr-none shadow-md p-4 text-sm leading-relaxed;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

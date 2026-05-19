@@ -1,0 +1,6 @@
+{
+  "name": "Toko Bani Amin",
+  "description": "A digitialized traditional grocery store with real-time stock management and customer ordering via WhatsApp.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
